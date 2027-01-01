@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "DM Sans", sans-serif;
+
+  --color-paper: #F8F6F1;
+  --color-linen: #EFECE4;
+  --color-ink: #1B1917;
+  --color-muted: #615D56;
+  --color-rule: #DFDBD1;
+  --color-accent: #1E3A5F;
+  --color-accent-hover: #162B47;
+
+  --color-night: #11100E;
+  --color-night-surface: #1A1916;
+  --color-night-elevated: #22201C;
+  --color-night-ink: #F3F0EA;
+  --color-night-muted: #A6A096;
+  --color-night-rule: #2E2B26;
+  --color-night-accent: #7FA3C7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  html.dark {
+    background-color: var(--color-night);
+    color: var(--color-night-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .lang-ne {
+    font-family: var(--font-devanagari);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--color-night-accent);
+  }
+}
+
+.editorial-prose p {
+  margin-bottom: 1.35rem;
+  line-height: 1.8;
+  font-size: 1.03rem;
+}
+
+.editorial-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  line-height: 1.25;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  line-height: 1.3;
+  margin-top: 1.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.editorial-prose ul, .editorial-prose ol {
+  margin-bottom: 1.35rem;
+  padding-left: 1.35rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.45rem;
+  line-height: 1.7;
+}
+
+.editorial-prose blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  padding: 1.25rem 0;
+  margin: 1.75rem 0;
+  border-top: 1px solid #DFDBD1;
+  border-bottom: 1px solid #DFDBD1;
+}
+
+.dark .editorial-prose blockquote {
+  border-top-color: #2E2B26;
+  border-bottom-color: #2E2B26;
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSoft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
